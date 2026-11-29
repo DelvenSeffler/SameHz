@@ -90,6 +90,20 @@
       <tbody id="platforms"></tbody>
     </table>
 
+    <h2>来源</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>来源</th>
+          <th class="num">创建</th>
+          <th class="num">双方入座</th>
+          <th class="num">双方片源</th>
+          <th class="num">看满 10 分钟</th>
+        </tr>
+      </thead>
+      <tbody id="sources"></tbody>
+    </table>
+
     <h2>事件计数</h2>
     <table>
       <thead><tr><th>事件</th><th class="num">次数</th></tr></thead>
@@ -99,6 +113,7 @@
     <p class="hint">
       北极星是「今日真正用起来」：双方入座、载入片源、并且一起播放超过 10 分钟的房间数。
       如果访客多但这个数上不去，说明第一场体验有阻碍，先优化产品而不是继续投放。
+      关注 `双方片源就绪 ÷ 双方入座`，低于 60% 就继续修产品，不加投放。
     </p>
   </div>
 
@@ -142,8 +157,10 @@
       }
 
       function render(data) {
+        // 明确显示统计窗口与所在时区，避免把「UTC 日」当成「本地昨天」
         document.getElementById('stamp').textContent =
-          '统计日期 ' + data.day + ' · 更新于 ' + new Date(data.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
+          (data.dayLabel || ('统计日期 ' + data.day))
+          + ' · 更新于 ' + new Date(data.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
 
         var f = data.funnel || {};
         document.getElementById('activated').textContent = fmt(f.activated);
@@ -174,6 +191,35 @@
         } else {
           platformBody.replaceChildren.apply(platformBody, platforms.map(function (entry) {
             return row(entry[0], entry[1]);
+          }));
+        }
+
+        var sourceBody = document.getElementById('sources');
+        var sources = Object.entries(data.sources || {})
+          .sort(function (a, b) { return b[1].created - a[1].created; });
+        if (!sources.length) {
+          var emptySource = document.createElement('tr');
+          var cellSource = document.createElement('td');
+          cellSource.colSpan = 5;
+          cellSource.className = 'empty';
+          cellSource.textContent = '今天还没有带来源的房间。';
+          emptySource.appendChild(cellSource);
+          sourceBody.replaceChildren(emptySource);
+        } else {
+          sourceBody.replaceChildren.apply(sourceBody, sources.map(function (entry) {
+            var name = entry[0];
+            var s = entry[1];
+            var tr = document.createElement('tr');
+            var th = document.createElement('td');
+            th.textContent = name;
+            tr.appendChild(th);
+            [s.created, s.twoSeats, s.bothSources, s.activated].forEach(function (value) {
+              var td = document.createElement('td');
+              td.className = 'num';
+              td.textContent = fmt(value);
+              tr.appendChild(td);
+            });
+            return tr;
           }));
         }
 

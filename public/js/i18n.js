@@ -68,7 +68,7 @@
     '进入放映室': 'Enter the room',
     '隔着山海，': 'Across any distance,',
     '一起看同一帧。': 'on the very same frame.',
-    '一间只属于你们的同步放映室。各自打开设备里的同一部电影，播放、暂停与进度实时同步——高清原片不压缩，影片也永远不会离开你的设备。':
+    '一间只属于你们的同步放映室。一个人把片源放进来，另一个人点开就能看——播放、暂停与进度实时同步，高清原片不压缩，影片也永远不会经过服务器。':
       'A private screening room for just the two of you. Each of you opens the same film on your own device, while play, pause and progress stay in sync — full quality, no compression, and the file never leaves your device.',
     '影片不上传': 'Nothing uploaded',
     '每 3 秒自动校准': 'Resyncs every 3s',
@@ -99,8 +99,8 @@
     '开一间放映室': 'Open a screening room',
     '取一个昵称，一键创建。把邀请链接或六位房间码发给 TA。':
       'Pick a nickname and create a room in one tap, then send the link or six-character code to your other half.',
-    '各自放入同一部片': 'Load the same film',
-    '从手机或电脑选择本地视频。影片留在设备里，只同步播放状态。':
+    '把片源放进来': 'Load the source',
+    '一个人贴视频链接，另一个人点开就能看；也可以各自打开本地文件。影片不经过服务器。':
       'Pick a local video, or paste a direct video link. The film stays on your device — only playback state is synced.',
     '一起按下播放': 'Press play together',
     '任何一方操作都会实时同步；每 3 秒自动校准，也能一键对齐。':
@@ -183,7 +183,7 @@
     'YOUR LOCAL COPY': 'YOUR COPY OF THE FILM',
     '把今晚的电影': "Load tonight's",
     '放进来。': 'film here.',
-    '选择你设备里的视频文件，或者粘贴一个视频链接。它不会被上传，只在这里播放；TA 需要在自己那边打开同一部片。':
+    '粘贴一个视频链接最省事——TA 那边会自动载入同一条。也可以选择设备里的文件，影片不会上传，只在这里播放。':
       'Pick a video from your device, or paste a direct video link. Nothing is uploaded — your partner loads the same source on their side.',
     '选择本地视频': 'Choose a local video',
     '粘贴视频链接': 'Paste a video link',
@@ -225,6 +225,18 @@
     '同频观影 · PRIVATE CINEMA': 'SameHz · PRIVATE CINEMA',
     '只同步进度，不搬运电影': 'We sync progress, never your film',
     '双人专场': 'A SCREENING FOR TWO',
+    '有人给你留了一个座位。': 'Someone saved you a seat.',
+    '今晚一起看部电影。各自打开自己的片源，进度会自动对齐——不用共享屏幕，也不用掐着秒表按播放。':
+      'A film tonight, together. Each of you opens your own copy and the progress lines up by itself — no screen sharing, no counting down to press play.',
+    '座位': 'SEAT',
+    '2 号': '2',
+    '只此二人': 'JUST YOU TWO',
+    '等 {name} 载入片源 · 已等 {time}': 'Waiting for {name} to load a source · {time}',
+    '我已经把片源准备好了，点这里进来一起看：{url}\n也可以在这里贴同一个视频链接，两边就能同步。':
+      'My copy of the film is ready — come in and watch with me: {url}. You can also paste the same video link there and we will stay in sync.',
+    '提醒已复制，发给 TA 就行': 'Reminder copied — just send it to them',
+    '复制失败，请手动发送邀请链接': 'Copy failed — send the invite link manually',
+    '复制了一条提醒给 TA': 'Copied a reminder to send them',
     '今晚，一起看场电影。': "Let's watch a film tonight.",
     '你收到了一张私人放映邀请。取一个 TA 熟悉的昵称，坐到同一块银幕前。':
       "You've been invited to a private screening. Pick a name they'll recognise and take your seat.",

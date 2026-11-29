@@ -22,6 +22,53 @@
   let submitting = false;
 
   const NAME_KEY = 'tp:name';
+  const SOURCE_KEY = 'tp:source';
+
+  /*
+   * 来源归因：回答「这些房间从哪来」。
+   * utm_source 优先（每次带参数都会覆盖），否则用首次的 referrer 域名，都没有记为 direct。
+   */
+  function readSource() {
+    const params = new URLSearchParams(location.search);
+    const utm = String(params.get('utm_source') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40).toLowerCase();
+    try {
+      if (utm) {
+        localStorage.setItem(SOURCE_KEY, utm);
+        return utm;
+      }
+      const stored = localStorage.getItem(SOURCE_KEY);
+      if (stored) return stored;
+      let host = '';
+      if (document.referrer) {
+        try {
+          host = new URL(document.referrer).hostname.replace(/^www\./, '');
+        } catch { host = ''; }
+      }
+      const source = host ? (host.split('.')[0].replace(/[^a-z0-9_-]/gi, '').slice(0, 40) || 'direct') : 'direct';
+      localStorage.setItem(SOURCE_KEY, source);
+      return source;
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const trafficSource = readSource();
+
+  // 落地事件：每会话只报一次
+  try {
+    if (!sessionStorage.getItem('tp:landed')) {
+      sessionStorage.setItem('tp:landed', '1');
+      fetch(api('/api/track'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'landing_view', source: trafficSource }),
+        keepalive: true,
+      }).catch(() => {});
+    }
+  } catch {
+    // 存储不可用时跳过
+  }
+
   const CODE_ALPHABET = /[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]/g;
 
   try {
@@ -134,7 +181,7 @@
         const response = await fetch(api('/api/rooms'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name }),
+          body: JSON.stringify({ name, source: trafficSource }),
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || t('放映室没有创建成功，请稍后再试。'));

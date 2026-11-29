@@ -125,7 +125,7 @@
             </div>
             <p class="stage-kicker">YOUR LOCAL COPY</p>
             <h1>把今晚的电影<br>放进来。</h1>
-            <p class="empty-copy">选择你设备里的视频文件，或者粘贴一个视频链接。它不会被上传，只在这里播放；TA 需要在自己那边打开同一部片。</p>
+            <p class="empty-copy">粘贴一个视频链接最省事——TA 那边会自动载入同一条。也可以选择设备里的文件，影片不会上传，只在这里播放。</p>
             <button class="accent-action" id="pick-button" type="button">
               <svg class="icon"><use href="#i-upload"></use></svg>
               <span>选择本地视频</span>
@@ -240,6 +240,11 @@
           </p>
           <h2 id="film-title">今晚的放映，还差一部电影</h2>
           <p class="film-subline" id="film-subline">选择影片后，会和 TA 自动核对是否为同一片源。</p>
+          <div class="wait-strip is-hidden" id="wait-strip">
+            <span class="wait-dot" aria-hidden="true"></span>
+            <span class="wait-text" id="wait-text">等 TA 载入片源</span>
+            <button class="wait-nudge" id="wait-nudge" type="button">提醒 TA</button>
+          </div>
         </div>
         <div class="match-badge" id="match-badge">
           <span class="match-badge-icon"><svg class="icon"><use href="#i-film"></use></svg></span>
@@ -353,12 +358,22 @@
           <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="1.5 3.5"/>
         </svg>
       </div>
-      <p class="entry-kicker">YOU'RE INVITED · <span>双人专场</span></p>
-      <h1 id="entry-title">今晚，一起看场电影。</h1>
-      <p class="entry-copy">你收到了一张私人放映邀请。取一个 TA 熟悉的昵称，坐到同一块银幕前。</p>
-      <div class="entry-room-code">
-        <span>放映室</span>
-        <strong id="entry-room-code">······</strong>
+      <p class="entry-kicker">ADMIT TWO · <span>双人专场</span></p>
+      <h1 id="entry-title">有人给你留了一个座位。</h1>
+      <p class="entry-copy">今晚一起看部电影。各自打开自己的片源，进度会自动对齐——不用共享屏幕，也不用掐着秒表按播放。</p>
+      <div class="entry-ticket" aria-hidden="true">
+        <span class="ticket-notch notch-left"></span>
+        <span class="ticket-notch notch-right"></span>
+        <div class="ticket-row">
+          <span class="ticket-label">放映室</span>
+          <strong id="entry-room-code">······</strong>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-meta">
+          <span>座位 <b>2 号</b></span>
+          <span>只此二人</span>
+          <span>SYNC / ∞</span>
+        </div>
       </div>
       <form id="entry-form">
         <label class="entry-field">

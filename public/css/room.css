@@ -3938,3 +3938,158 @@ body.modal-open {
 .room-brand .brand-mark { width: 28px; height: 28px; }
   .room-brand .brand-word strong { font-size: 16px; }
 }
+
+/* ==========================================================
+   邀请落地页：把房间码做成一张电影票
+   被邀请的人看到的只有这一屏，它决定「是否入座」
+   ========================================================== */
+
+.entry-ticket {
+  position: relative;
+  margin: 4px 0 20px;
+  padding: 16px 18px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background:
+    linear-gradient(160deg, rgba(255, 138, 107, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+/* 票根两侧的半圆缺口 */
+.ticket-notch {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #0b0a09;
+  border: 1px solid var(--line-strong);
+}
+
+.notch-left {
+  left: -9px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.notch-right {
+  right: -9px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.ticket-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-label {
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+
+.ticket-row strong {
+  color: var(--accent-hot);
+  font-family: var(--mono);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+}
+
+/* 虚线撕口 */
+.ticket-perf {
+  height: 1px;
+  margin: 13px 0 11px;
+  background-image: linear-gradient(to right, rgba(244, 236, 223, 0.22) 50%, transparent 0);
+  background-size: 7px 1px;
+  background-repeat: repeat-x;
+}
+
+.ticket-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.ticket-meta b {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .entry-ticket { padding: 15px 16px 12px; }
+  .ticket-row strong { font-size: 24px; }
+  .ticket-meta { font-size: 10.5px; }
+}
+
+/* ==========================================================
+   等待对方载入片源的提示条
+   复盘报告里最大的漏点就在这里：双方入座 22 间，只有 9 间凑齐片源
+   ========================================================== */
+
+.wait-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(230, 183, 125, 0.32);
+  border-radius: 9px;
+  background: rgba(230, 183, 125, 0.07);
+}
+
+.wait-strip.is-hidden { display: none; }
+
+.wait-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--warning);
+  animation: wait-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wait-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.wait-text {
+  flex: 1;
+  color: var(--warning);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.wait-nudge {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(230, 183, 125, 0.45);
+  border-radius: 100px;
+  background: rgba(230, 183, 125, 0.1);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.wait-nudge:hover {
+  background: rgba(230, 183, 125, 0.2);
+  border-color: rgba(230, 183, 125, 0.7);
+}
+
+.wait-nudge:active { transform: scale(0.97); }
+
+@media (max-width: 720px) {
+  .wait-strip { margin-top: 10px; padding: 10px 12px; }
+  .wait-text { font-size: 13px; }
+  .wait-nudge { height: 34px; font-size: 12.5px; }
+}

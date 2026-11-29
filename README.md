@@ -56,6 +56,7 @@ public/            无框架前端（原生 HTML / CSS / JavaScript）
     landing.js     首页交互
     room.js        放映室：片源载入、同步、校准
 tools/             协议测试、解析测试、新功能回归、双浏览器端到端测试
+marketing/         市场与增长：推广方案、封面素材与配文、数据复盘（见 marketing/README.md）
 test/sample.webm   端到端测试用短视频
 ```
 
@@ -135,10 +136,10 @@ npm start
 
 | 能力 | 位置 | 说明 |
 | --- | --- | --- |
-| 漏斗埋点 | `lib/analytics.js` | 房间创建 → 双方入座 → 双方片源就绪 → 开始播放 → 播放 ≥10 分钟。按天落盘到 `data/stats-YYYY-MM-DD.json` |
-| 增长看板 | `/stats` | 可视化今日漏斗与片源分布，30 秒自动刷新 |
+| 漏斗埋点 | `lib/analytics.js` | 房间创建 → 双方入座 → 双方片源就绪 → 开始播放 → 播放 ≥10 分钟；按 `Asia/Shanghai` 自然日切分，append-only 事件日志 `data/events-YYYY-MM-DD.jsonl`，重启后重放 |
+| 增长看板 | `/stats` | 漏斗 + 片源分布 + 来源归因，标注统计窗口，30 秒自动刷新 |
 | 邀请海报 | 邀请弹窗 →「生成邀请海报」 | 1080×1440 竖版图，含房间码与邀请链接，移动端走系统分享、桌面端直接下载 |
-| 素材生成 | `npm run gen:covers` | 批量生成 B站 / 小红书两种尺寸的封面图到 `assets/covers/`，配文模板在同目录 `captions.md` |
+| 素材生成 | `npm run gen:covers` | 批量生成 B站 / 小红书两种尺寸的封面图到 `marketing/covers/`，配文模板在同目录 `captions.md` |
 | 评论区话术 | `/reply` | 按场景 / 语气 / 平台生成 6 条不重样的真人风格回复，一键复制；页面底部附发放规则 |
 
 **北极星指标是「播放 ≥10 分钟」的房间数**，不是访问量。这个数上不去时，先优化第一场体验，不要继续投放。
@@ -162,7 +163,9 @@ STATS_TOKEN=your-secret npm start
 
 **结构化数据与页面可见内容严格一致**（FAQ 区块真的显示在页面上），`npm run test:seo` 会校验这一点——不一致会被搜索引擎判定作弊。
 
-上线后需手动完成：Bing Webmaster Tools、Google Search Console、百度搜索资源平台各验证一次并提交 sitemap。完整步骤见 [docs/推广方案.md](docs/推广方案.md) 第五章。
+上线后需手动完成：Bing Webmaster Tools、Google Search Console、百度搜索资源平台各验证一次并提交 sitemap。完整步骤见 [marketing/推广方案.md](marketing/推广方案.md) 第五章。
+
+所有市场 / 宣传相关文件（推广方案、封面素材、配文模板、数据复盘）统一放在 [`marketing/`](marketing/README.md) 目录，不再散落在 `docs/`、`assets/`、`tools/` 里。
 
 ## 部署到公网（真正异地使用）
 

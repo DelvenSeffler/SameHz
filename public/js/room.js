@@ -83,6 +83,9 @@
     sourceMode: $('source-mode'),
     filmTitle: $('film-title'),
     filmSubline: $('film-subline'),
+    waitStrip: $('wait-strip'),
+    waitText: $('wait-text'),
+    waitNudge: $('wait-nudge'),
     matchBadge: $('match-badge'),
     matchTitle: $('match-title'),
     matchSub: $('match-sub'),
@@ -187,6 +190,8 @@
     activityItems: [],
     hls: null,
     countdownTimer: null,
+    waitSince: 0,
+    waitTimer: null,
   };
 
   // 邀请链接始终指向公网站点：即使当前在 App 内，对方也能用浏览器打开
@@ -825,6 +830,57 @@
     dom.syncPillText.textContent = text;
   }
 
+  /**
+   * 等待对方载入片源的提示。
+   * 复盘数据：双方入座 22 间只凑齐 9 间片源，这一步是最大漏点，
+   * 所以等待时给出已等时长和一键提醒。
+   */
+  function formatWait(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateWaitStrip() {
+    if (!dom.waitStrip) return;
+    const partnerOnline = Boolean(state.partner && state.partner.online);
+    const waiting = state.hasVideo && partnerOnline && !state.partnerFile;
+
+    if (!waiting) {
+      dom.waitStrip.classList.add('is-hidden');
+      if (state.waitTimer) {
+        window.clearInterval(state.waitTimer);
+        state.waitTimer = null;
+      }
+      state.waitSince = 0;
+      return;
+    }
+
+    if (!state.waitSince) state.waitSince = Date.now();
+    dom.waitStrip.classList.remove('is-hidden');
+
+    const paint = () => {
+      dom.waitText.textContent = t('等 {name} 载入片源 · 已等 {time}', {
+        name: state.partner ? state.partner.name : 'TA',
+        time: formatWait(Date.now() - state.waitSince),
+      });
+    };
+    paint();
+
+    if (!state.waitTimer) {
+      state.waitTimer = window.setInterval(paint, 1000);
+    }
+  }
+
+  /** 一键把「我准备好了」发过去 */
+  async function nudgePartner() {
+    const message = t('我已经把片源准备好了，点这里进来一起看：{url}\n也可以在这里贴同一个视频链接，两边就能同步。', { url: roomUrl });
+    const ok = await copyText(message);
+    toast(ok ? t('提醒已复制，发给 TA 就行') : t('复制失败，请手动发送邀请链接'), ok ? 'success' : 'error', 3600);
+    if (ok) addActivity('复制了一条提醒给 TA', 'accent');
+  }
+
   function updateSyncUI() {
     updateSyncStatusPill();
     if (!state.hasVideo) {
@@ -885,6 +941,7 @@
     if (manualLabel) manualLabel.textContent = t('一键同步进度');
     dom.manualSync.disabled = !state.connected || !state.hasVideo;
     dom.inlineSync.disabled = !state.connected || !state.hasVideo;
+    updateWaitStrip();
   }
 
   function updateTimelineUI() {
@@ -2715,6 +2772,7 @@
     dom.dialogCopyCode.addEventListener('click', () => copyWithFeedback(ROOM_ID, t('房间码已复制')));
     dom.dialogShare.addEventListener('click', shareInvite);
     dom.dialogPoster.addEventListener('click', savePoster);
+    if (dom.waitNudge) dom.waitNudge.addEventListener('click', nudgePartner);
     dom.helpButton.addEventListener('click', () => openModal(dom.helpModal));
 
     document.querySelectorAll('[data-close-modal]').forEach((button) => {

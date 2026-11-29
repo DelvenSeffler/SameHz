@@ -452,7 +452,11 @@ async function handleApi(req, res, pathname) {
     const event = String(body.event || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
     if (event) {
       const allowed = ['invite_copied', 'invite_shared', 'source_modal_opened', 'landing_view'];
-      if (allowed.includes(event)) stats.track(event);
+      if (allowed.includes(event)) {
+        // 落地页首次访问带上来源，用来回答「这些房间从哪来」
+        const source = event === 'landing_view' ? stats.cleanSource(body.source) : '';
+        stats.track(event, source ? { platform: source } : {});
+      }
     }
     sendJson(res, 204, {});
     return true;
@@ -523,7 +527,8 @@ async function handleApi(req, res, pathname) {
       return true;
     }
     const room = createRoom();
-    stats.trackRoomCreated(room.id);
+    const source = stats.cleanSource(body.source);
+    stats.trackRoomCreated(room.id, source ? { source } : {});
     sendJson(res, 201, {
       roomId: room.id,
       roomUrl: `/room/${room.id}`,

@@ -314,7 +314,7 @@ svg {
 .hero {
   width: min(1320px, calc(100% - 80px));
   margin: 0 auto;
-  padding: clamp(48px, 7vw, 94px) 0 clamp(80px, 10vw, 138px);
+  padding: clamp(44px, 6.4vw, 88px) 0 clamp(56px, 7.4vw, 120px);
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
   gap: clamp(50px, 7vw, 112px);
@@ -2401,4 +2401,72 @@ svg {
   }
 
   .app-cta-action svg { width: 14px; height: 14px; }
+}
+
+/* ==========================================================
+   对齐与交互细节（按 taste-skill 的检查项）
+   ========================================================== */
+
+/* FAQ 区块此前用了独立的 40px 边距，与其它区块不齐；跟随统一栅格 */
+@media (max-width: 880px) {
+  .faq-section { width: calc(100% - 68px); }
+}
+
+@media (max-width: 720px) {
+  .faq-section { width: calc(100% - 32px); }
+}
+
+/* 按钮按下要有反馈，不只是 hover */
+.primary-button:active,
+.mode-tab:active,
+.nav-cta:active,
+.dialog-primary:active,
+.dialog-secondary:active,
+.accent-action:active,
+.ghost-action:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.08s;
+}
+
+/* 键盘焦点必须看得见 */
+:focus-visible {
+  outline: 2px solid var(--accent-hot);
+  outline-offset: 3px;
+}
+
+.field input:focus-visible,
+.nav-cta:focus-visible,
+.primary-button:focus-visible,
+.lang-toggle:focus-visible {
+  outline-offset: 2px;
+}
+
+/* 卡片 hover 抬升统一为 2px（原本只有部分卡片有） */
+.feature-item {
+  transition: transform 0.3s var(--ease-out), border-color 0.3s ease, background 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+}
+
+/* FAQ 与其它区块共用同一套栅格：1080 断点这一档也要跟随 */
+@media (max-width: 1080px) and (min-width: 881px) {
+  .faq-section { width: calc(100% - 56px); }
+}
+
+/* 桌面端让 hero 正好占满一屏，分隔线不露在首屏内 */
+@media (min-width: 1100px) {
+  .hero {
+    min-height: calc(100vh - 132px);
+    align-content: center;
+  }
+}
+
+/* 矮一些的桌面屏（1280x800 等）：收紧 hero 上下留白，保持一屏 */
+@media (min-width: 1100px) and (max-height: 840px) {
+  .hero {
+    padding-top: 44px;
+    padding-bottom: 52px;
+  }
 }

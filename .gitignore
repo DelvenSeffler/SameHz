@@ -42,3 +42,16 @@ dist/
 # 网站提供的下载包需要进仓库（上面忽略了构建产物）
 !public/download/
 !public/download/*.apk
+
+# 个人临时文件（不属于项目，任何情况下都不要提交）
+*.docx
+*.pyc
+__pycache__/
+build_*.py
+read_*.py
+verify_*.py
+extract_*.py
+make_*.py
+ocr*
+*.tmp
+.venv/
