@@ -55,3 +55,6 @@ make_*.py
 ocr*
 *.tmp
 .venv/
+
+# 市场部素材与内容稿：不属于软件本身，不随仓库分发
+marketing/
