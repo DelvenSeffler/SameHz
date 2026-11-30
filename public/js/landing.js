@@ -235,4 +235,36 @@
 
     if (!isIOS && !inApp && isPhone && isAndroid) appCta.classList.remove('is-hidden');
   }
+
+  /* 用户群：一键复制群号，方便在 QQ 里搜索加入 */
+  const qqButton = document.getElementById('qq-copy');
+  if (qqButton) {
+    qqButton.addEventListener('click', async () => {
+      const group = qqButton.dataset.qq || '';
+      const label = qqButton.lastChild;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(group);
+        ok = true;
+      } catch {
+        try {
+          const area = document.createElement('textarea');
+          area.value = group;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          ok = document.execCommand('copy');
+          area.remove();
+        } catch {
+          ok = false;
+        }
+      }
+      if (label && label.nodeType === 3) {
+        const original = label.nodeValue;
+        label.nodeValue = ok ? ' 群号已复制，去 QQ 搜索 ' : ` ${group} `;
+        window.setTimeout(() => { label.nodeValue = original; }, 2400);
+      }
+    });
+  }
 })();

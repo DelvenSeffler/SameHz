@@ -2775,6 +2775,18 @@
     if (dom.waitNudge) dom.waitNudge.addEventListener('click', nudgePartner);
     dom.helpButton.addEventListener('click', () => openModal(dom.helpModal));
 
+    /* 帮助弹窗里的用户群：点一下复制群号 */
+    const helpQq = document.getElementById('help-qq');
+    if (helpQq) {
+      helpQq.addEventListener('click', async () => {
+        const group = helpQq.dataset.qq || '1125849268';
+        const ok = await copyText(group);
+        const original = helpQq.textContent;
+        helpQq.textContent = ok ? t('群号已复制，去 QQ 搜索') : group;
+        window.setTimeout(() => { helpQq.textContent = original; }, 2400);
+      });
+    }
+
     document.querySelectorAll('[data-close-modal]').forEach((button) => {
       button.addEventListener('click', () => closeModal($(button.dataset.closeModal)));
     });

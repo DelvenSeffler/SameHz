@@ -4093,3 +4093,34 @@ body.modal-open {
   .wait-text { font-size: 13px; }
   .wait-nudge { height: 34px; font-size: 12.5px; }
 }
+
+/* 帮助弹窗里的反馈入口 */
+.help-feedback {
+  margin: 14px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.help-feedback a {
+  color: var(--accent-hot);
+  text-decoration: none;
+}
+
+.help-feedback a:hover { text-decoration: underline; }
+
+.help-qq {
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 138, 107, 0.12);
+  color: var(--accent-hot);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.help-qq:active { transform: scale(0.97); }

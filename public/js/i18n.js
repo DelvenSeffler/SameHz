@@ -231,6 +231,14 @@
     '座位': 'SEAT',
     '2 号': '2',
     '只此二人': 'JUST YOU TWO',
+    '用户群 1125849268': 'Community group 1125849268',
+    '反馈问题': 'Report an issue',
+    '群号已复制，去 QQ 搜索': 'Group number copied — search it in QQ',
+    '遇到问题？加用户群': 'Ran into a problem? Join the group',
+    '或到': 'or file it on',
+    'GitHub 反馈': 'GitHub',
+    '同频观影 SameHz': 'SameHz',
+    '两台设备同步播放进度的示意': 'Two devices playing in sync',
     '等 {name} 载入片源 · 已等 {time}': 'Waiting for {name} to load a source · {time}',
     '我已经把片源准备好了，点这里进来一起看：{url}\n也可以在这里贴同一个视频链接，两边就能同步。':
       'My copy of the film is ready — come in and watch with me: {url}. You can also paste the same video link there and we will stay in sync.',
@@ -462,6 +470,11 @@
 
   function readLang() {
     try {
+      // /en 是独立的英文 URL（服务端已产出英文 HTML），进入后锁定英文
+      if (/^\/en\/?$/.test(location.pathname)) {
+        localStorage.setItem(STORAGE_KEY, 'en');
+        return 'en';
+      }
       const fromQuery = new URLSearchParams(location.search).get('lang');
       if (fromQuery && SUPPORTED.includes(fromQuery)) {
         localStorage.setItem(STORAGE_KEY, fromQuery);
@@ -620,6 +633,14 @@
 
   function setLang(next) {
     if (!SUPPORTED.includes(next) || next === lang) return;
+
+    // 落地页有独立 URL（/ 与 /en），切换时走真实跳转，刷新和分享都能保持语言
+    if (/^\/(en\/?)?$/.test(location.pathname)) {
+      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
+      location.href = next === 'en' ? '/en' : '/';
+      return;
+    }
+
     lang = next;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* ignore */ }
     apply(document.body);

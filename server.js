@@ -8,6 +8,7 @@ const crypto = require('node:crypto');
 const { WebSocketServer, WebSocket } = require('ws');
 const { resolvePage } = require('./lib/resolve');
 const stats = require('./lib/analytics');
+const seo = require('./lib/seo');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -16,6 +17,16 @@ const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 const DISCONNECT_GRACE_MS = 12 * 1000;
 const MAX_PARTICIPANTS = 2;
 const MAX_MESSAGE_BYTES = 64 * 1024;
+
+/*
+ * 中英文落地页在启动时渲染好：
+ * 英文页必须是服务端产出的 HTML，否则爬虫只看到中文标题。
+ */
+const landingPages = (() => {
+  const source = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
+  const zh = seo.withAlternates(source);
+  return { zh, en: seo.toEnglish(zh) };
+})();
 
 const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rooms = new Map();
@@ -608,8 +619,17 @@ function sendText(res, statusCode, body, contentType = 'text/plain; charset=utf-
   res.end(body);
 }
 
-function requestOrigin(req) {
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+function sendHtml(res, body) {
+  res.writeHead(200, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(body);
+}
+
+function requestOrigin(req) {  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
   const protocol = forwardedProto === 'https' || req.socket.encrypted ? 'https' : 'http';
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000')
     .split(',')[0]
@@ -655,6 +675,12 @@ function seoRoutes(req, res, pathname) {
 
   if (pathname === '/sitemap.xml') {
     const today = new Date().toISOString().slice(0, 10);
+    // 中英文是两个独立 URL，各自带 hreflang 互指
+    const alternates = [
+      '    <xhtml:link rel="alternate" hreflang="zh-CN" href="' + origin + '/"/>',
+      '    <xhtml:link rel="alternate" hreflang="en" href="' + origin + '/en"/>',
+      '    <xhtml:link rel="alternate" hreflang="x-default" href="' + origin + '/"/>',
+    ];
     sendText(res, 200, [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -664,9 +690,14 @@ function seoRoutes(req, res, pathname) {
       `    <lastmod>${today}</lastmod>`,
       '    <changefreq>weekly</changefreq>',
       '    <priority>1.0</priority>',
-      '    <xhtml:link rel="alternate" hreflang="zh-CN" href="' + origin + '/"/>',
-      '    <xhtml:link rel="alternate" hreflang="en" href="' + origin + '/?lang=en"/>',
-      '    <xhtml:link rel="alternate" hreflang="x-default" href="' + origin + '/"/>',
+      ...alternates,
+      '  </url>',
+      '  <url>',
+      `    <loc>${origin}/en</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      '    <changefreq>weekly</changefreq>',
+      '    <priority>0.9</priority>',
+      ...alternates,
       '  </url>',
       '</urlset>',
       '',
@@ -686,10 +717,14 @@ function seoRoutes(req, res, pathname) {
       '',
       '- 名称：同频观影（SameHz）',
       '- 网址：' + origin + '/',
+      '- 英文版：' + origin + '/en',
       '- 价格：免费，无需注册',
       '- 平台：网页（桌面与手机浏览器均可）',
-      '- 语言：简体中文、English',
+      '- 语言：简体中文（' + origin + '/）、English（' + origin + '/en）',
       '- 房间容量：两人',
+      '- 用户群：QQ 1125849268',
+      '- 问题反馈：https://github.com/DelvenSeffler/SameHz/issues',
+      '- English summary: SameHz is a free web app for couples apart. One of you pastes a video link, the other opens the same link, and playback stays in sync (play, pause, seek), corrected every 3 seconds. Nothing is uploaded or compressed.',
       '',
       '## 支持的片源',
       '',
@@ -784,8 +819,9 @@ const server = http.createServer(async (req, res) => {
 
   if (seoRoutes(req, res, pathname)) return;
 
-  if (pathname === '/') {
-    serveFile(req, res, path.join(PUBLIC_DIR, 'index.html'));
+  if (pathname === '/' || pathname === '/en' || pathname === '/en/') {
+    const page = pathname === '/' ? landingPages.zh : landingPages.en;
+    sendHtml(res, page);
     return;
   }
 

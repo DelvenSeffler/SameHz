@@ -2470,3 +2470,45 @@ svg {
     padding-bottom: 52px;
   }
 }
+
+/* 页脚：反馈与用户群入口 */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.footer-link svg { width: 14px; height: 14px; }
+.footer-link:hover { color: var(--accent-hot); }
+
+@media (max-width: 720px) {
+  .footer-contact {
+    margin-left: 0;
+    gap: 14px;
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  .footer-link {
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+}
