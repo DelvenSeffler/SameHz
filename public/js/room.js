@@ -90,8 +90,6 @@
     matchTitle: $('match-title'),
     matchSub: $('match-sub'),
     matchMark: $('match-mark'),
-    roomCodeLabel: $('room-code-label'),
-    roomDate: $('room-date'),
     footerRoomCode: $('footer-room-code'),
     inviteCode: $('invite-code'),
     dialogRoomCode: $('dialog-room-code'),
@@ -119,7 +117,6 @@
     fatalTitle: $('fatal-title'),
     fatalText: $('fatal-text'),
     inviteLinkInput: $('invite-link-input'),
-    copyCodeTop: $('copy-code-top'),
     copyCode: $('copy-code'),
     copyLink: $('copy-link'),
     shareButton: $('share-button'),
@@ -240,10 +237,6 @@
       if (Number.isFinite(stored) && stored >= 0 && stored <= 1) return stored;
     } catch { /* ignore */ }
     return 0.85;
-  }
-
-  function formatRoomDate() {
-    return i18n.formatDate(new Date());
   }
 
   function formatTime(seconds) {
@@ -2763,7 +2756,6 @@
       await tryPlay({ broadcast: false });
     });
 
-    dom.copyCodeTop.addEventListener('click', () => copyWithFeedback(ROOM_ID, t('房间码已复制')));
     dom.copyCode.addEventListener('click', () => copyWithFeedback(ROOM_ID, t('房间码已复制')));
     dom.copyLink.addEventListener('click', () => copyWithFeedback(roomUrl, t('邀请链接已复制')));
     dom.shareButton.addEventListener('click', shareInvite);
@@ -2870,13 +2862,11 @@
     if (versionEl && env.version) {
       versionEl.textContent = `${env.native ? 'App' : 'Web'} v${env.version}`;
     }
-    dom.roomCodeLabel.textContent = ROOM_ID;
     dom.footerRoomCode.textContent = ROOM_ID;
     dom.inviteCode.textContent = ROOM_ID;
     dom.dialogRoomCode.textContent = ROOM_ID;
     dom.entryRoomCode.textContent = ROOM_ID;
     dom.inviteLinkInput.value = roomUrl;
-    dom.roomDate.textContent = formatRoomDate();
     document.title = t('放映室 {code} · 同频观影', { code: ROOM_ID });
 
     state.autoSync = readAutoSync();
@@ -2889,7 +2879,6 @@
   }
 
   function renderTranslations() {
-    dom.roomDate.textContent = formatRoomDate();
     document.title = t('放映室 {code} · 同频观影', { code: ROOM_ID });
     if (state.hasVideo) setVideoInfo();
     else resetVideoInfo();

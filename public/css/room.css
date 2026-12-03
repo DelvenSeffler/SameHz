@@ -111,62 +111,6 @@
   letter-spacing: 0.18em;
 }
 
-.room-meta {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-left: 12px;
-  min-width: 0;
-}
-
-.room-label {
-  color: var(--muted-dim);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.room-code-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  letter-spacing: 0.18em;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
-}
-
-.room-code-chip .icon {
-  width: 13px;
-  height: 13px;
-  color: var(--muted-dim);
-}
-
-.room-code-chip:hover {
-  border-color: rgba(255, 130, 102, 0.34);
-  background: rgba(255, 106, 77, 0.06);
-  color: var(--ink);
-}
-
-.room-meta-divider {
-  width: 1px;
-  height: 12px;
-  background: var(--line);
-}
-
-.room-date {
-  color: var(--muted-dim);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-}
-
 .room-nav-actions {
   display: flex;
   align-items: center;
@@ -2828,10 +2772,6 @@ body.modal-open {
     gap: 18px;
   }
 
-  .room-meta {
-    margin-left: 0;
-  }
-
   .film-details {
     gap: 16px;
   }
@@ -2850,11 +2790,6 @@ body.modal-open {
 
   .room-nav {
     min-height: 72px;
-  }
-
-  .room-meta-divider,
-  .room-date {
-    display: none;
   }
 
   .room-layout {
@@ -2895,23 +2830,7 @@ body.modal-open {
   }
 }
 
-
-
 @media (max-width: 440px) {
-  .room-meta {
-    gap: 5px;
-  }
-
-  .room-code-chip {
-    font-size: 11px;
-    letter-spacing: 0.13em;
-  }
-
-  .room-code-chip .icon {
-    width: 11px;
-    height: 11px;
-  }
-
   .room-nav-actions {
     gap: 5px;
   }
@@ -3039,8 +2958,6 @@ body.modal-open {
 .orbit-center small,
 .drop-overlay > span:last-child,
 .source-platform,
-.room-label,
-.room-date,
 .seat-count,
 .panel-index,
 .dialog-kicker,
@@ -3058,7 +2975,6 @@ body.modal-open {
 .stage-kicker,
 .dialog-kicker,
 .entry-kicker,
-.room-date,
 .room-brand .brand-word small {
   letter-spacing: 0.14em;
 }
@@ -3111,12 +3027,9 @@ body.modal-open {
 
 /* 移动端修正：顶栏不重叠、播放器高度自适应内容 */
 
-
 /* 移动端：空状态所需高度与内边距 */
 
-
 /* 移动端：隐藏只起装饰作用的英文跑马灯，避免与说明文字重叠 */
-
 
 /* ==========================================================
    移动端 App 化改造
@@ -3128,15 +3041,11 @@ body.modal-open {
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-
-
 /* 安全区兜底：即使 env() 返回 0 也留出呼吸空间 */
 
 .is-native .room-nav {
   padding-top: calc(10px + max(var(--safe-top, 0px), 14px));
 }
-
-
 
 /* 移动端：去掉纯装饰的小字，只留信息 */
 
@@ -3150,8 +3059,6 @@ body.modal-open {
    移动端比例与呼吸感
    图标放大、间距放宽、播放器贴合手机屏比
    ========================================================== */
-
-
 
 /* 移动端布局宽度修正：桌面版留了 64px 边距，手机上不该浪费 */
 
@@ -3215,16 +3122,6 @@ body.modal-open {
 
   .room-brand .brand-word small {
     font-size: 10.5px;
-  }
-
-  .room-label,
-  .room-meta-divider {
-    display: none;
-  }
-
-  .room-code-chip {
-    padding: 4px 8px;
-    font-size: 11.5px;
   }
 
   .connection-pill {
@@ -3451,17 +3348,6 @@ body.modal-open {
   .room-brand .brand-word small { display: none; }
   .room-brand .brand-mark { width: 32px; height: 32px; }
 
-  .room-meta { gap: 6px; }
-  .room-label,
-  .room-date,
-  .room-meta-divider { display: none; }
-
-  .room-code-chip {
-    min-height: 38px;
-    padding: 0 11px;
-    font-size: 13px;
-  }
-
   .room-nav-actions { gap: 6px; }
 
   .connection-pill {
@@ -3648,11 +3534,6 @@ body.modal-open {
   }
 
   .countdown-card strong { font-size: 64px; }
-
-/* 房间码在下方侧栏已大号展示，顶栏不再重复，避免挤压重叠 */
-  .room-code-chip { display: none; }
-
-  .room-meta { display: none; }
 
   .room-nav {
     justify-content: space-between;
