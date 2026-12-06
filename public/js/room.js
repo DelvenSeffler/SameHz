@@ -718,9 +718,16 @@
     let className = '';
 
     if (!selfFile) {
-      title = t('等待你的片源');
-      sub = t('从本地选择一部电影');
-      className = 'is-partial';
+      if (partnerFile && partnerFile.source && partnerFile.source.kind !== 'url') {
+        // 对方用的是本地文件：物理上无法自动同步，必须说清楚原因和出路
+        title = t('TA 的片源在你设备上打不开');
+        sub = t('TA 用的是本地文件，你也需要打开同一个文件；或者让 TA 改用在线链接');
+        className = 'is-partial';
+      } else {
+        title = t('等待你的片源');
+        sub = t('从本地选择一部电影，或粘贴视频链接');
+        className = 'is-partial';
+      }
     } else if (!partnerFile) {
       title = state.partner ? t('等待 TA 的片源') : t('等待 TA 入座');
       sub = `${selfFile.fingerprint.slice(0, 8)} · ${formatDurationShort(selfFile.duration)}`;

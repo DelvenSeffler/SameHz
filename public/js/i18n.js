@@ -299,7 +299,10 @@
     '把邀请链接发给 TA': 'Send them the invite link',
     '空座': 'Empty',
     '等待你的片源': 'Waiting for your source',
-    '从本地选择一部电影': 'Choose a film from your device',
+    '从本地选择一部电影，或粘贴视频链接': 'Pick a film from your device, or paste a video link',
+    "TA 的片源在你设备上打不开": 'Their source cannot open on your device',
+    'TA 用的是本地文件，你也需要打开同一个文件；或者让 TA 改用在线链接':
+      'They loaded a local file, so open the same file on your side — or ask them to paste a video link instead.',
     '等待 TA 的片源': 'Waiting for their source',
     '等待 TA 入座': 'Waiting for them to join',
     '片源匹配成功': 'Sources match',
